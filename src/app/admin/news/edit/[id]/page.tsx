@@ -39,6 +39,7 @@ const articleSchema = z.object({
     .string()
     .min(10, 'Content must be at least 10 characters long.'),
   status: z.enum(['Published', 'Draft']),
+  category: z.enum(['News', 'Announcement']),
 });
 
 type ArticleFormValues = z.infer<typeof articleSchema>;
@@ -64,6 +65,7 @@ export default function ArticleEditPage() {
     resolver: zodResolver(articleSchema),
     defaultValues: {
       status: 'Draft',
+      category: 'News',
     },
   });
 
@@ -145,6 +147,19 @@ export default function ArticleEditPage() {
             {errors.content && <p className="text-sm text-destructive">{errors.content.message}</p>}
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+             <div className="grid gap-3">
+                <Label htmlFor="category">Category</Label>
+                <Select onValueChange={(value) => setValue('category', value as any)} defaultValue={control._defaultValues.category}>
+                    <SelectTrigger>
+                    <SelectValue placeholder="Select a category" />
+                    </SelectTrigger>
+                    <SelectContent>
+                    <SelectItem value="News">News</SelectItem>
+                    <SelectItem value="Announcement">Announcement</SelectItem>
+                    </SelectContent>
+                </Select>
+                {errors.category && <p className="text-sm text-destructive">{errors.category.message}</p>}
+            </div>
             <div className="grid gap-3">
               <Label htmlFor="status">Status</Label>
                <Select onValueChange={(value) => setValue('status', value as any)} defaultValue={control._defaultValues.status}>

@@ -44,7 +44,7 @@ export async function addNewsArticle(article: Omit<NewsArticle, 'id' | 'date'>):
   return docRef.id;
 }
 
-export async function updateNewsArticle(id:string, article: Partial<Omit<NewsArticle, 'id'>>): Promise<void> {
+export async function updateNewsArticle(id:string, article: Partial<Omit<NewsArticle, 'id' | 'date'>>): Promise<void> {
   const eventRef = doc(db, 'newsArticles', id);
   await updateDoc(eventRef, {
       ...article,

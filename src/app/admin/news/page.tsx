@@ -99,6 +99,7 @@ export default function NewsAdminPage() {
           <TableHeader>
             <TableRow>
               <TableHead>Title</TableHead>
+              <TableHead>Category</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Date</TableHead>
               <TableHead>Actions</TableHead>
@@ -108,6 +109,9 @@ export default function NewsAdminPage() {
             {articles.map((article) => (
                 <TableRow key={article.id}>
                     <TableCell className="font-medium">{article.title}</TableCell>
+                    <TableCell>
+                        <Badge variant='outline'>{article.category}</Badge>
+                    </TableCell>
                     <TableCell>
                         <Badge variant={article.status === 'Published' ? 'default' : 'secondary'}>{article.status}</Badge>
                     </TableCell>

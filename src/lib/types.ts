@@ -24,5 +24,6 @@ export type NewsArticle = {
     title: string;
     content: string;
     status: 'Published' | 'Draft';
+    category: 'News' | 'Announcement';
     date: string;
 };
