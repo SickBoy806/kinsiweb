@@ -6,16 +6,24 @@ import { Sparkles } from 'lucide-react';
 
 export function AppHeader() {
   return (
-    <header className="border-b border-white/10 bg-background/30 backdrop-blur-sm sticky top-0 z-50">
-      <div className="container mx-auto flex h-16 items-center justify-between px-4">
-        <Link href="/" className="flex items-center gap-2">
-          <Logo className="h-8 w-8 text-primary" />
+    <header className="border-b bg-background/80 backdrop-blur-sm sticky top-0 z-50">
+      <div className="container mx-auto flex h-20 items-center justify-between px-4">
+        <Link href="/" className="flex items-center gap-3">
+          <div className="bg-primary rounded-lg p-2">
+            <Logo className="h-8 w-8 text-primary-foreground" />
+          </div>
           <span className="font-headline text-2xl font-bold text-foreground">
             Safari Planner Pro
           </span>
         </Link>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
           <nav className="hidden items-center gap-6 text-sm font-medium md:flex">
+            <Link
+              href="#converter"
+              className="transition-colors hover:text-primary"
+            >
+              Exchange
+            </Link>
             <Link
               href="#safaris"
               className="transition-colors hover:text-primary"
@@ -28,17 +36,11 @@ export function AppHeader() {
             >
               Calendar
             </Link>
-            <Link
-              href="#converter"
-              className="transition-colors hover:text-primary"
-            >
-              Converter
-            </Link>
           </nav>
           <AiRecommendationsDialog>
-            <Button>
-              <Sparkles className="mr-2 h-4 w-4" />
-              AI Recommendations
+            <Button size="lg" className="rounded-full font-bold">
+              <Sparkles className="mr-2 h-5 w-5" />
+              AI Planner
             </Button>
           </AiRecommendationsDialog>
         </div>

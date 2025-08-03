@@ -20,28 +20,30 @@ export function SafariCard({ item, onReviewAdded }: SafariCardProps) {
       : 0;
 
   return (
-    <Card className="flex h-full transform flex-col overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1">
+    <Card className="flex h-full transform flex-col overflow-hidden transition-all duration-300 hover:shadow-2xl hover:-translate-y-2 rounded-2xl group">
       <CardHeader className="p-0">
-        <div className="relative h-48 w-full">
+        <div className="relative h-56 w-full overflow-hidden">
           <Image
             src={item.image}
             alt={item.name}
             layout="fill"
             objectFit="cover"
+            className="transition-transform duration-500 group-hover:scale-105"
             data-ai-hint={item.dataAiHint}
           />
+           <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
         </div>
-        <div className="p-6">
+        <div className="p-6 pb-0 absolute bottom-0">
           <Badge variant="secondary" className="mb-2">{item.category}</Badge>
-          <CardTitle className="font-headline text-2xl">{item.name}</CardTitle>
+          <CardTitle className="font-headline text-2xl text-white">{item.name}</CardTitle>
         </div>
       </CardHeader>
-      <CardContent className="flex-grow p-6 pt-0">
+      <CardContent className="flex-grow p-6 pt-4">
         <div className="mb-4 flex items-center text-sm text-muted-foreground">
             <MapPin className="mr-2 h-4 w-4" />
             <span>{item.location}</span>
         </div>
-        <p className="text-sm text-muted-foreground">{item.description}</p>
+        <p className="text-sm text-muted-foreground line-clamp-3">{item.description}</p>
       </CardContent>
       <CardFooter className="flex items-center justify-between p-6 pt-0">
         <div className="flex flex-col">
@@ -54,7 +56,7 @@ export function SafariCard({ item, onReviewAdded }: SafariCardProps) {
             )}
         </div>
         <ReviewsSheet item={item} onReviewAdded={onReviewAdded}>
-          <Button variant="outline">View Reviews</Button>
+          <Button variant="outline" className="rounded-full font-semibold">View Reviews</Button>
         </ReviewsSheet>
       </CardFooter>
     </Card>

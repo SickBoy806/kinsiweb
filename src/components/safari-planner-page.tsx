@@ -49,32 +49,45 @@ export function SafariPlannerPage({ initialSafariEvents }: SafariPlannerPageProp
     <div className="flex min-h-screen w-full flex-col bg-background">
       <AppHeader />
       <main className="flex-1">
-        <section className="bg-gradient-to-b from-background to-transparent py-20">
+        <section id="converter" className="bg-gradient-to-b from-background via-background to-secondary py-20">
             <div className="container mx-auto px-4 text-center">
-                <h1 className="font-headline text-4xl font-extrabold tracking-tight lg:text-5xl">
-                    Discover Your Next Adventure
+                <h1 className="font-headline text-4xl font-extrabold tracking-tight lg:text-6xl">
+                    Currency Exchange
                 </h1>
-                <p className="mt-4 text-lg text-muted-foreground">
-                    Explore breathtaking safaris, vibrant cultural events, and thrilling adventures tailored for you.
+                <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
+                    Plan your budget with real-time exchange rates. Simple, fast, and accurate for all your travel needs.
                 </p>
+                <div className="mt-12">
+                    <CurrencyConverter />
+                </div>
             </div>
         </section>
 
-        <section id="safaris" className="container mx-auto px-4 py-8">
-            <div className="sticky top-[65px] z-10 mb-8 rounded-lg border bg-card/80 p-4 backdrop-blur-sm">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <section id="safaris" className="py-20">
+          <div className="container mx-auto px-4">
+            <div className="text-center mb-12">
+                <h2 className="font-headline text-4xl font-extrabold tracking-tight lg:text-5xl">
+                    Discover Your Next Adventure
+                </h2>
+                <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
+                    Explore breathtaking safaris, vibrant cultural events, and thrilling adventures tailored for you.
+                </p>
+            </div>
+            
+            <div className="mb-8 rounded-2xl border bg-card/80 p-4">
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4 items-center">
                     <div className="relative">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                         <Input 
                             placeholder="Search by name or location..." 
-                            className="pl-10"
+                            className="pl-10 h-12 rounded-lg"
                             value={searchTerm}
                             onChange={(e) => setSearchTerm(e.target.value)}
                         />
                     </div>
                     <div>
                         <Select value={categoryFilter} onValueChange={setCategoryFilter}>
-                            <SelectTrigger>
+                            <SelectTrigger className="h-12 rounded-lg">
                                 <SelectValue placeholder="Filter by category" />
                             </SelectTrigger>
                             <SelectContent>
@@ -85,9 +98,9 @@ export function SafariPlannerPage({ initialSafariEvents }: SafariPlannerPageProp
                         </Select>
                     </div>
                     <div className="col-span-1 space-y-2 lg:col-span-2">
-                        <div className="flex justify-between text-sm">
-                            <label>Max Price</label>
-                            <span>Up to ${priceRange[1] === maxPrice ? `${maxPrice}+` : priceRange[1]}</span>
+                        <div className="flex justify-between text-sm px-1">
+                            <label className="font-medium">Price Range</label>
+                            <span className="font-mono text-muted-foreground">Up to ${priceRange[1] === maxPrice ? `${maxPrice.toLocaleString()}+` : priceRange[1].toLocaleString()}</span>
                         </div>
                         <Slider 
                             min={0}
@@ -101,7 +114,7 @@ export function SafariPlannerPage({ initialSafariEvents }: SafariPlannerPageProp
             </div>
 
             {filteredEvents.length > 0 ? (
-                <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
                     {filteredEvents.map(item => (
                         <SafariCard key={item.id} item={item} onReviewAdded={handleReviewAdded} />
                     ))}
@@ -112,22 +125,28 @@ export function SafariPlannerPage({ initialSafariEvents }: SafariPlannerPageProp
                     <p>Try adjusting your search or filters.</p>
                 </div>
             )}
+            </div>
         </section>
 
-        <section className="bg-card/30 py-16">
-            <div className="container mx-auto grid grid-cols-1 gap-12 px-4 md:grid-cols-2 lg:grid-cols-5">
-                <div id="calendar" className="lg:col-span-3">
-                    <EventCalendar events={safariEvents} />
+        <section id="calendar" className="bg-secondary py-24">
+            <div className="container mx-auto px-4">
+                 <div className="text-center mb-12">
+                    <h2 className="font-headline text-4xl font-extrabold tracking-tight lg:text-5xl">
+                        Upcoming Events
+                    </h2>
+                    <p className="mt-4 max-w-2xl mx-auto text-lg text-muted-foreground">
+                       Never miss an adventure. Plan your trip around these amazing events.
+                    </p>
                 </div>
-                <div id="converter" className="lg:col-span-2">
-                    <CurrencyConverter />
+                <div className="max-w-4xl mx-auto">
+                    <EventCalendar events={safariEvents} />
                 </div>
             </div>
         </section>
       </main>
 
-      <footer className="border-t border-white/10">
-        <div className="container mx-auto flex items-center justify-between px-4 py-6 text-sm text-muted-foreground">
+      <footer className="border-t">
+        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4 px-4 py-8 text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Safari Planner Pro. All rights reserved.</p>
           <div className="flex gap-4">
             <a href="#" className="hover:text-primary">Privacy Policy</a>

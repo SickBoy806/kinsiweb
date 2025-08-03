@@ -26,12 +26,8 @@ export function EventCalendar({ events }: EventCalendarProps) {
   }, {} as Record<string, SafariEvent[]>);
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-headline text-2xl">Event Calendar</CardTitle>
-        <CardDescription>Plan your trips with our interactive calendar.</CardDescription>
-      </CardHeader>
-      <CardContent className="flex justify-center">
+    <Card className="shadow-xl rounded-2xl">
+      <CardContent className="p-4 sm:p-6">
         <Calendar
           mode="single"
           selected={selectedDate}
@@ -50,12 +46,12 @@ export function EventCalendar({ events }: EventCalendarProps) {
                 return (
                     <Popover>
                         <PopoverTrigger asChild>
-                            <div className="relative flex h-9 w-9 items-center justify-center p-0">
+                            <div className="relative flex h-10 w-10 items-center justify-center p-0 rounded-full cursor-pointer hover:bg-secondary">
                                 {date.getDate()}
-                                <span className="absolute bottom-1 right-1 h-2 w-2 rounded-full bg-primary"></span>
+                                <span className="absolute bottom-1 right-1 h-2 w-2 rounded-full bg-primary ring-2 ring-background"></span>
                             </div>
                         </PopoverTrigger>
-                        <PopoverContent className="w-80">
+                        <PopoverContent className="w-80 rounded-xl">
                             <div className="grid gap-4">
                                 <div className="space-y-2">
                                     <h4 className="font-medium leading-none">Events on {format(date, 'PPP')}</h4>
@@ -77,7 +73,7 @@ export function EventCalendar({ events }: EventCalendarProps) {
                     </Popover>
                 );
               }
-              return <div className="h-9 w-9 p-0 flex items-center justify-center">{date.getDate()}</div>;
+              return <div className="h-10 w-10 p-0 flex items-center justify-center rounded-full hover:bg-secondary">{date.getDate()}</div>;
             },
           }}
           className="rounded-md"
