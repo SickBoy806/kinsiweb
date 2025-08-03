@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/icons/logo';
 import { Button } from '@/components/ui/button';
 import { AiRecommendationsDialog } from '@/components/safari/ai-recommendations-dialog';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, User } from 'lucide-react';
 
 export function AppHeader() {
   return (
@@ -43,6 +43,11 @@ export function AppHeader() {
               AI Planner
             </Button>
           </AiRecommendationsDialog>
+          <Button variant="outline" size="icon" asChild>
+            <Link href="/admin">
+              <User className="h-5 w-5" />
+            </Link>
+          </Button>
         </div>
       </div>
     </header>
