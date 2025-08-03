@@ -7,7 +7,7 @@ export type Review = {
 };
 
 export type SafariEvent = {
-  id: string;
+  id:string;
   name: string;
   description: string;
   location: string;
@@ -17,4 +17,12 @@ export type SafariEvent = {
   dataAiHint: string;
   reviews: Review[];
   date: string;
+};
+
+export type NewsArticle = {
+    id: string;
+    title: string;
+    content: string;
+    status: 'Published' | 'Draft';
+    date: string;
 };
