@@ -3,7 +3,7 @@ export type Review = {
   author: string;
   comment: string;
   rating: number;
-  date: Date;
+  date: string;
 };
 
 export type SafariEvent = {
@@ -16,5 +16,5 @@ export type SafariEvent = {
   image: string;
   dataAiHint: string;
   reviews: Review[];
-  date: Date;
+  date: string;
 };

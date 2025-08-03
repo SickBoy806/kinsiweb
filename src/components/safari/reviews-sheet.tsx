@@ -15,11 +15,12 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Star, MessageCircle, User } from 'lucide-react';
 import type { SafariEvent, Review } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 import { moderateSubmittedReview } from '@/app/actions';
+import { addReview } from '@/lib/safari-service';
 
 interface ReviewsSheetProps {
   item: SafariEvent;
@@ -54,20 +55,28 @@ export function ReviewsSheet({ item, children, onReviewAdded }: ReviewsSheetProp
             variant: 'destructive',
         });
     } else {
-        const reviewToAdd: Review = {
-            id: `r${Date.now()}`,
-            author: 'CurrentUser', // In a real app, this would come from user session
-            comment: newReview,
-            rating,
-            date: new Date(),
-        };
-        onReviewAdded(item.id, reviewToAdd);
-        toast({
-            title: 'Review Submitted',
-            description: 'Thank you for your feedback!',
-        });
-        setNewReview('');
-        setRating(0);
+        try {
+            const reviewToAdd = {
+                author: 'CurrentUser', // In a real app, this would come from user session
+                comment: newReview,
+                rating,
+                date: new Date(),
+            };
+            const addedReview = await addReview(item.id, reviewToAdd);
+            onReviewAdded(item.id, addedReview);
+            toast({
+                title: 'Review Submitted',
+                description: 'Thank you for your feedback!',
+            });
+            setNewReview('');
+            setRating(0);
+        } catch (error) {
+             toast({
+                title: 'Error',
+                description: 'There was an error submitting your review. Please try again.',
+                variant: 'destructive',
+            });
+        }
     }
     
     setIsSubmitting(false);
@@ -84,7 +93,7 @@ export function ReviewsSheet({ item, children, onReviewAdded }: ReviewsSheetProp
           </SheetDescription>
         </SheetHeader>
         <Separator className="my-4" />
-        {item.reviews.length > 0 ? (
+        {item.reviews && item.reviews.length > 0 ? (
           <ScrollArea className="flex-grow pr-4">
             <div className="space-y-6">
               {item.reviews.map((review) => (
@@ -100,7 +109,7 @@ export function ReviewsSheet({ item, children, onReviewAdded }: ReviewsSheetProp
                       </div>
                     </div>
                     <p className="text-sm text-muted-foreground">
-                      {review.date.toLocaleDateString()}
+                      {new Date(review.date).toLocaleDateString()}
                     </p>
                     <p className="mt-2 text-sm">{review.comment}</p>
                   </div>

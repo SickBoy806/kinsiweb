@@ -15,7 +15,7 @@ interface SafariCardProps {
 
 export function SafariCard({ item, onReviewAdded }: SafariCardProps) {
   const averageRating =
-    item.reviews.length > 0
+    item.reviews && item.reviews.length > 0
       ? item.reviews.reduce((acc, r) => acc + r.rating, 0) / item.reviews.length
       : 0;
 

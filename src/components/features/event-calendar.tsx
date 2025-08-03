@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import type { SafariEvent } from '@/lib/types';
 import { format } from 'date-fns';
 import { Badge } from '../ui/badge';
@@ -15,9 +15,9 @@ interface EventCalendarProps {
 export function EventCalendar({ events }: EventCalendarProps) {
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(new Date());
 
-  const eventDates = events.map((event) => event.date);
+  const eventDates = events.map((event) => new Date(event.date));
   const eventsByDate = events.reduce((acc, event) => {
-    const dateKey = format(event.date, 'yyyy-MM-dd');
+    const dateKey = format(new Date(event.date), 'yyyy-MM-dd');
     if (!acc[dateKey]) {
       acc[dateKey] = [];
     }
