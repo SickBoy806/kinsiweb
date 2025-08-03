@@ -6,7 +6,7 @@ import { Sparkles } from 'lucide-react';
 
 export function AppHeader() {
   return (
-    <header className="border-b bg-card">
+    <header className="border-b border-white/10 bg-background/30 backdrop-blur-sm sticky top-0 z-50">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
           <Logo className="h-8 w-8 text-primary" />

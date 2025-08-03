@@ -49,8 +49,8 @@ export function SafariPlannerPage({ initialSafariEvents }: SafariPlannerPageProp
     <div className="flex min-h-screen w-full flex-col bg-background">
       <AppHeader />
       <main className="flex-1">
-        <section className="container mx-auto px-4 py-12">
-            <div className="text-center">
+        <section className="bg-gradient-to-b from-background to-transparent py-20">
+            <div className="container mx-auto px-4 text-center">
                 <h1 className="font-headline text-4xl font-extrabold tracking-tight lg:text-5xl">
                     Discover Your Next Adventure
                 </h1>
@@ -61,7 +61,7 @@ export function SafariPlannerPage({ initialSafariEvents }: SafariPlannerPageProp
         </section>
 
         <section id="safaris" className="container mx-auto px-4 py-8">
-            <div className="sticky top-0 z-10 mb-8 rounded-lg border bg-card/80 p-4 backdrop-blur-sm">
+            <div className="sticky top-[65px] z-10 mb-8 rounded-lg border bg-card/80 p-4 backdrop-blur-sm">
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
                     <div className="relative">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -114,7 +114,7 @@ export function SafariPlannerPage({ initialSafariEvents }: SafariPlannerPageProp
             )}
         </section>
 
-        <section className="bg-muted/50 py-16">
+        <section className="bg-card/30 py-16">
             <div className="container mx-auto grid grid-cols-1 gap-12 px-4 md:grid-cols-2 lg:grid-cols-5">
                 <div id="calendar" className="lg:col-span-3">
                     <EventCalendar events={safariEvents} />
@@ -126,7 +126,7 @@ export function SafariPlannerPage({ initialSafariEvents }: SafariPlannerPageProp
         </section>
       </main>
 
-      <footer className="border-t">
+      <footer className="border-t border-white/10">
         <div className="container mx-auto flex items-center justify-between px-4 py-6 text-sm text-muted-foreground">
           <p>&copy; {new Date().getFullYear()} Safari Planner Pro. All rights reserved.</p>
           <div className="flex gap-4">
