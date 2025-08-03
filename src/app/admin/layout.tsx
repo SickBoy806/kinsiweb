@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from "next/link"
 import { useRouter } from 'next/navigation';
-import { useAuth } from '@/hooks/use-auth';
+import { useAuth } from '@/hooks/use-auth.tsx';
 import {
   Home,
   Newspaper,
