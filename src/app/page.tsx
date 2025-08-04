@@ -1,9 +1,9 @@
 import { SafariPlannerPage } from "@/components/safari-planner-page";
 import { getSafariEvents } from "@/lib/safari-service";
-import { seedInitialData } from "@/lib/data";
 
 export default async function Home() {
-  // await seedInitialData(); // This was moved to a separate script or should be run manually
+  // The initial data seeding should be done manually after enabling the Firestore API
+  // await seedInitialData(); 
   const safariEvents = await getSafariEvents();
   return <SafariPlannerPage initialSafariEvents={safariEvents} />;
 }
