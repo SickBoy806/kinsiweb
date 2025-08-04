@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -103,7 +104,6 @@ export default function ArticleEditPage() {
         toast({ title: 'Success', description: 'Article updated successfully.' });
       }
       router.push('/admin/news');
-      router.refresh();
     } catch (error) {
       toast({
         title: 'Error',
