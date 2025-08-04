@@ -2,11 +2,12 @@
 import {initializeApp} from 'firebase/app';
 import {getFirestore} from 'firebase/firestore';
 import { getAuth } from "firebase/auth";
+import { getStorage } from "firebase/storage";
 
 const firebaseConfig = {
   projectId: 'safari-planner-pro',
   appId: '1:1061977678946:web:b1e474cf196b3ba580dd3b',
-  storageBucket: 'safari-planner-pro.firebasestorage.app',
+  storageBucket: 'safari-planner-pro.appspot.com',
   apiKey: 'AIzaSyAOS4heZ-bdPg7jjFp6RrXq31w0_3mJJSk',
   authDomain: 'safari-planner-pro.firebaseapp.com',
   measurementId: '',
@@ -16,5 +17,6 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 const auth = getAuth(app);
+const storage = getStorage(app);
 
-export {db, auth};
+export {db, auth, storage};
