@@ -16,8 +16,7 @@ import { Label } from '@/components/ui/label';
 import { useForm, type SubmitHandler } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { getAIRecommendations } from '@/app/actions';
-import type { SafariEventRecommendationsOutput } from '@/ai/flows';
+import type { SafariEventRecommendationsOutput } from '@/ai/flows/safari-event-recommendations';
 import { ScrollArea } from '../ui/scroll-area';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { Loader2, MapPin, Sparkles } from 'lucide-react';
@@ -50,13 +49,27 @@ export function AiRecommendationsDialog({ children }: { children: React.ReactNod
     setIsLoading(true);
     setRecommendations(null);
     setError(null);
-    const result = await getAIRecommendations(data);
-    if (result.success && result.data) {
-      setRecommendations(result.data.recommendations);
-    } else {
-      setError(result.error || 'An unknown error occurred.');
+    try {
+      const response = await fetch('/api/recommendations', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (result.success && result.data) {
+        setRecommendations(result.data.recommendations);
+      } else {
+        setError(result.error || 'An unknown error occurred.');
+      }
+    } catch (e) {
+      setError('Failed to fetch recommendations.');
+    } finally {
+      setIsLoading(false);
     }
-    setIsLoading(false);
   };
 
   return (

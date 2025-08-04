@@ -19,7 +19,6 @@ import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Star, MessageCircle, User } from 'lucide-react';
 import type { SafariEvent, Review } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
-import { moderateSubmittedReview } from '@/app/actions';
 import { addReview } from '@/lib/safari-service';
 
 interface ReviewsSheetProps {
@@ -46,39 +45,47 @@ export function ReviewsSheet({ item, children, onReviewAdded }: ReviewsSheetProp
     }
     setIsSubmitting(true);
 
-    const moderationResult = await moderateSubmittedReview({ reviewText: newReview });
+    try {
+      const moderationResponse = await fetch('/api/moderation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ reviewText: newReview }),
+      });
 
-    if (!moderationResult.success || !moderationResult.data?.isAppropriate) {
+      const moderationResult = await moderationResponse.json();
+
+      if (!moderationResult.success || !moderationResult.data?.isAppropriate) {
         toast({
-            title: 'Review Flagged',
-            description: moderationResult.data?.flagReason || 'Your review could not be posted as it violates our community guidelines.',
-            variant: 'destructive',
+          title: 'Review Flagged',
+          description:
+            moderationResult.data?.flagReason ||
+            'Your review could not be posted as it violates our community guidelines.',
+          variant: 'destructive',
         });
-    } else {
-        try {
-            const reviewToAdd = {
-                author: 'CurrentUser', // In a real app, this would come from user session
-                comment: newReview,
-                rating,
-                date: new Date(),
-            };
-            const addedReview = await addReview(item.id, reviewToAdd);
-            onReviewAdded(item.id, addedReview);
-            toast({
-                title: 'Review Submitted',
-                description: 'Thank you for your feedback!',
-            });
-            setNewReview('');
-            setRating(0);
-        } catch (error) {
-             toast({
-                title: 'Error',
-                description: 'There was an error submitting your review. Please try again.',
-                variant: 'destructive',
-            });
-        }
+      } else {
+        const reviewToAdd = {
+          author: 'CurrentUser', // In a real app, this would come from user session
+          comment: newReview,
+          rating,
+          date: new Date(),
+        };
+        const addedReview = await addReview(item.id, reviewToAdd);
+        onReviewAdded(item.id, addedReview);
+        toast({
+          title: 'Review Submitted',
+          description: 'Thank you for your feedback!',
+        });
+        setNewReview('');
+        setRating(0);
+      }
+    } catch (error) {
+      toast({
+        title: 'Error',
+        description: 'There was an error submitting your review. Please try again.',
+        variant: 'destructive',
+      });
     }
-    
+
     setIsSubmitting(false);
   };
 
