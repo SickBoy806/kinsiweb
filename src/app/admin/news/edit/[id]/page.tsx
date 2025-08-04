@@ -103,6 +103,7 @@ export default function ArticleEditPage() {
         await updateNewsArticle(id, data);
         toast({ title: 'Success', description: 'Article updated successfully.' });
       }
+      reset();
       router.push('/admin/news');
     } catch (error) {
       toast({
