@@ -145,7 +145,6 @@ export default function SafariEditPage() {
         }
         
         router.push('/admin/safaris');
-        router.refresh();
 
     } catch (error) {
       toast({
