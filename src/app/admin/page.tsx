@@ -12,7 +12,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { AdminLayout } from './layout.client';
 import { getSafariEvents } from '@/lib/safari-service';
 import { getNewsArticles } from '@/lib/news-service';
 import type { SafariEvent } from '@/lib/types';
@@ -138,11 +137,9 @@ export default function AdminDashboard() {
   }
 
   return (
-    <AdminLayout>
-        <main className="grid flex-1 items-start gap-4 p-4 sm:px-6 sm:py-0 md:gap-8">
-            <h1 className="font-semibold text-lg md:text-2xl">Dashboard</h1>
-            <AdminDashboardContent />
-        </main>
-    </AdminLayout>
+    <>
+        <h1 className="font-semibold text-lg md:text-2xl">Dashboard</h1>
+        <AdminDashboardContent />
+    </>
   );
 }
